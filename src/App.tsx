@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   AppRoute,
   ChatMessage,
@@ -9,6 +9,7 @@ import {
   CrudVideo,
   EpisodeItem,
   NotificationItem,
+  QuizResultRecord,
   UserProfile,
   UserRole,
 } from './types';
@@ -24,6 +25,22 @@ import {
   INITIAL_PROFILES,
   INITIAL_QUIZ_QUESTIONS,
 } from './data/mockData';
+import {
+  fetchProfileProgressAndQuizzes,
+  fetchWorkspaceFromSupabase,
+  persistChatMessage,
+  persistCrudCourse,
+  persistCrudModule,
+  persistCrudUser,
+  persistCrudVideo,
+  persistLessonProgress,
+  persistProfile,
+  persistQuizResult,
+  removeCrudCourse,
+  removeCrudModule,
+  removeCrudUser,
+  removeCrudVideo,
+} from './services/profeflixDb';
 import { AppShell } from './components/AppShell';
 import { AccessProfilesPage } from './pages/AccessProfilesPage';
 import { HomePage } from './pages/HomePage';
@@ -35,89 +52,51 @@ import { MetricsPage } from './pages/MetricsPage';
 import { AdminCrudPage } from './pages/AdminCrudPage';
 import { CalendarPage, CertificatesPage } from './pages/AuxiliaryPages';
 
-function loadStored<T>(key: string, fallback: T): T {
-  try {
-    const raw = localStorage.getItem(key);
-    if (!raw) return fallback;
-    return JSON.parse(raw) as T;
-  } catch {
-    return fallback;
-  }
-}
-
 export default function App() {
-  const [route, setRoute] = useState<AppRoute>(() => {
-    try {
-      const saved = sessionStorage.getItem('profeflix_route') as AppRoute | null;
-      return saved || 'access';
-    } catch {
-      return 'access';
-    }
-  });
-
-  const [profiles, setProfiles] = useState<UserProfile[]>(() =>
-    loadStored('profeflix_profiles', INITIAL_PROFILES)
-  );
-  const [activeProfile, setActiveProfile] = useState<UserProfile>(() =>
-    loadStored('profeflix_active_profile', INITIAL_PROFILES[0])
-  );
+  const [route, setRoute] = useState<AppRoute>('access');
+  const [profiles, setProfiles] = useState<UserProfile[]>(INITIAL_PROFILES);
+  const [activeProfile, setActiveProfile] = useState<UserProfile>(INITIAL_PROFILES[0]);
 
   const [courses, setCourses] = useState<CourseItem[]>(INITIAL_COURSES);
-  const [episodes, setEpisodes] = useState<EpisodeItem[]>(() =>
-    loadStored('profeflix_episodes', INITIAL_EPISODES)
-  );
+  const [episodes, setEpisodes] = useState<EpisodeItem[]>(INITIAL_EPISODES);
   const [activeEpisodeId, setActiveEpisodeId] = useState<string>('ep-4');
-  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(() =>
-    loadStored('profeflix_chat', INITIAL_CHAT_MESSAGES)
-  );
+  const [chatMessages, setChatMessages] = useState<ChatMessage[]>(INITIAL_CHAT_MESSAGES);
+  const [quizResults, setQuizResults] = useState<QuizResultRecord[]>([]);
   const [notifications, setNotifications] = useState<NotificationItem[]>(INITIAL_NOTIFICATIONS);
   const [searchQuery, setSearchQuery] = useState('');
 
-  const [crudCourses, setCrudCourses] = useState<CrudCourse[]>(() =>
-    loadStored('profeflix_crud_courses', INITIAL_CRUD_COURSES)
-  );
-  const [crudModules, setCrudModules] = useState<CrudModule[]>(() =>
-    loadStored('profeflix_crud_modules', INITIAL_CRUD_MODULES)
-  );
-  const [crudVideos, setCrudVideos] = useState<CrudVideo[]>(() =>
-    loadStored('profeflix_crud_videos', INITIAL_CRUD_VIDEOS)
-  );
-  const [crudUsers, setCrudUsers] = useState<CrudUser[]>(() =>
-    loadStored('profeflix_crud_users', INITIAL_CRUD_USERS)
-  );
+  const [crudCourses, setCrudCourses] = useState<CrudCourse[]>(INITIAL_CRUD_COURSES);
+  const [crudModules, setCrudModules] = useState<CrudModule[]>(INITIAL_CRUD_MODULES);
+  const [crudVideos, setCrudVideos] = useState<CrudVideo[]>(INITIAL_CRUD_VIDEOS);
+  const [crudUsers, setCrudUsers] = useState<CrudUser[]>(INITIAL_CRUD_USERS);
+
+  const lastProgressSyncRef = useRef<number>(0);
+  const activeProfileIdRef = useRef<string>(activeProfile.id);
+  activeProfileIdRef.current = activeProfile.id;
+
+  // Hydrate initial workspace from Supabase on mount
+  useEffect(() => {
+    let active = true;
+    fetchWorkspaceFromSupabase(activeProfileIdRef.current).then((data) => {
+      if (!active) return;
+      setProfiles(data.profiles);
+      setCourses(data.courses);
+      setEpisodes(data.episodes);
+      setChatMessages(data.chatMessages);
+      setQuizResults(data.quizResults);
+      setCrudCourses(data.crudCourses);
+      setCrudModules(data.crudModules);
+      setCrudVideos(data.crudVideos);
+      setCrudUsers(data.crudUsers);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   useEffect(() => {
-    try {
-      sessionStorage.setItem('profeflix_route', route);
-    } catch {
-      // ignore
-    }
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   }, [route]);
-
-  useEffect(() => {
-    try {
-      localStorage.setItem('profeflix_profiles', JSON.stringify(profiles));
-      localStorage.setItem('profeflix_active_profile', JSON.stringify(activeProfile));
-      localStorage.setItem('profeflix_episodes', JSON.stringify(episodes));
-      localStorage.setItem('profeflix_chat', JSON.stringify(chatMessages));
-      localStorage.setItem('profeflix_crud_courses', JSON.stringify(crudCourses));
-      localStorage.setItem('profeflix_crud_modules', JSON.stringify(crudModules));
-      localStorage.setItem('profeflix_crud_videos', JSON.stringify(crudVideos));
-      localStorage.setItem('profeflix_crud_users', JSON.stringify(crudUsers));
-    } catch {
-      // ignore storage quota errors
-    }
-  }, [
-    profiles,
-    activeProfile,
-    episodes,
-    chatMessages,
-    crudCourses,
-    crudModules,
-    crudVideos,
-    crudUsers,
-  ]);
 
   const lesson4 = episodes.find((e) => e.id === 'ep-4') || episodes[3];
   const lesson4Progress = lesson4.completed
@@ -149,7 +128,13 @@ export default function App() {
 
   const handleSelectProfile = (profile: UserProfile, targetRoute: AppRoute) => {
     setActiveProfile(profile);
+    activeProfileIdRef.current = profile.id;
     setRoute(targetRoute);
+    fetchProfileProgressAndQuizzes(profile.id).then((res) => {
+      if (activeProfileIdRef.current !== profile.id) return;
+      setEpisodes(res.episodes);
+      setQuizResults(res.quizResults);
+    });
   };
 
   const handleAddProfile = (name: string, email: string, role: UserRole): UserProfile => {
@@ -161,6 +146,18 @@ export default function App() {
       cohort: role === 'admin' ? 'Dirección Académica' : 'Maestría en IA • Cohorte 2026',
     };
     setProfiles((prev) => [...prev, created]);
+    setCrudUsers((prev) => [
+      ...prev,
+      {
+        id: created.id,
+        name: created.name,
+        email: created.email,
+        role: role === 'admin' ? 'Administrador' : 'Estudiante',
+        progress: role === 'admin' ? 'Docente Titular' : '0% (0/18 cr.)',
+        status: 'Activo',
+      },
+    ]);
+    void persistProfile(created);
     return created;
   };
 
@@ -177,23 +174,57 @@ export default function App() {
   };
 
   const handleToggleEpisodeComplete = (episodeId: string) => {
+    const target = episodes.find((ep) => ep.id === episodeId);
+    if (!target) return;
+    const nextCompleted = !target.completed;
+    const nextSeconds = nextCompleted
+      ? target.durationSeconds
+      : Math.round(target.durationSeconds * 0.65);
+
     setEpisodes((prev) =>
       prev.map((ep) =>
         ep.id === episodeId
           ? {
               ...ep,
-              completed: !ep.completed,
-              savedSeconds: !ep.completed ? ep.durationSeconds : Math.round(ep.durationSeconds * 0.65),
+              completed: nextCompleted,
+              savedSeconds: nextSeconds,
             }
           : ep
       )
     );
+    void persistLessonProgress(activeProfile.id, episodeId, nextSeconds, nextCompleted);
   };
 
   const handleUpdateEpisodeTime = (episodeId: string, seconds: number) => {
+    const target = episodes.find((ep) => ep.id === episodeId);
     setEpisodes((prev) =>
       prev.map((ep) => (ep.id === episodeId ? { ...ep, savedSeconds: seconds } : ep))
     );
+    if (target) {
+      const now = Date.now();
+      if (now - lastProgressSyncRef.current >= 4000 || seconds >= target.durationSeconds) {
+        lastProgressSyncRef.current = now;
+        void persistLessonProgress(activeProfile.id, episodeId, seconds, target.completed);
+      }
+    }
+  };
+
+  const handleSaveQuizResult = (
+    result: Omit<QuizResultRecord, 'id' | 'profileId' | 'completedAt'>
+  ) => {
+    const record: QuizResultRecord = {
+      ...result,
+      id: `${activeProfile.id}_${result.lessonId}`,
+      profileId: activeProfile.id,
+      completedAt: new Date().toISOString(),
+    };
+    setQuizResults((prev) => {
+      const exists = prev.some((q) => q.lessonId === record.lessonId);
+      return exists
+        ? prev.map((q) => (q.lessonId === record.lessonId ? record : q))
+        : [...prev, record];
+    });
+    void persistQuizResult(record);
   };
 
   const handleSendChatMessage = (text: string) => {
@@ -218,16 +249,74 @@ export default function App() {
     };
 
     setChatMessages((prev) => [...prev, userMsg, tutorReply]);
+    void persistChatMessage(activeEpisodeId, userMsg);
+    void persistChatMessage(activeEpisodeId, tutorReply);
   };
 
   const handleMarkAllRead = () => {
     setNotifications((prev) => prev.map((n) => ({ ...n, unread: false })));
   };
 
-  // CRUD Handlers
   const upsert = <T extends { id: string }>(list: T[], item: T): T[] => {
     const exists = list.some((x) => x.id === item.id);
     return exists ? list.map((x) => (x.id === item.id ? item : x)) : [item, ...list];
+  };
+
+  // Admin CRUD handlers backed by Supabase
+  const handleSaveCrudCourse = (item: CrudCourse) => {
+    setCrudCourses((prev) => upsert(prev, item));
+    const existingCourse = courses.find((c) => c.id === item.id);
+    void persistCrudCourse(item, existingCourse).then((synced) => {
+      setCourses((prev) => upsert(prev, synced));
+    });
+  };
+
+  const handleDeleteCrudCourse = (id: string) => {
+    setCrudCourses((prev) => prev.filter((x) => x.id !== id));
+    setCourses((prev) => prev.filter((x) => x.id !== id));
+    void removeCrudCourse(id);
+  };
+
+  const handleSaveCrudModule = (item: CrudModule) => {
+    setCrudModules((prev) => upsert(prev, item));
+    void persistCrudModule(item);
+  };
+
+  const handleDeleteCrudModule = (id: string) => {
+    setCrudModules((prev) => prev.filter((x) => x.id !== id));
+    void removeCrudModule(id);
+  };
+
+  const handleSaveCrudVideo = (item: CrudVideo) => {
+    setCrudVideos((prev) => upsert(prev, item));
+    void persistCrudVideo(item);
+  };
+
+  const handleDeleteCrudVideo = (id: string) => {
+    setCrudVideos((prev) => prev.filter((x) => x.id !== id));
+    void removeCrudVideo(id);
+  };
+
+  const handleSaveCrudUser = (item: CrudUser) => {
+    setCrudUsers((prev) => upsert(prev, item));
+    const mappedProfile: UserProfile = {
+      id: item.id,
+      name: item.name,
+      email: item.email,
+      role: item.role === 'Administrador' ? 'admin' : 'student',
+      cohort:
+        item.role === 'Administrador'
+          ? 'Dirección Académica'
+          : 'Maestría en IA • Cohorte 2026',
+    };
+    setProfiles((prev) => upsert(prev, mappedProfile));
+    void persistCrudUser(item);
+  };
+
+  const handleDeleteCrudUser = (id: string) => {
+    setCrudUsers((prev) => prev.filter((x) => x.id !== id));
+    setProfiles((prev) => prev.filter((x) => x.id !== id));
+    void removeCrudUser(id);
   };
 
   if (route === 'access') {
@@ -270,6 +359,8 @@ export default function App() {
     );
   }
 
+  const savedLesson4Quiz = quizResults.find((q) => q.lessonId === 'ep-4');
+
   return (
     <AppShell
       currentRoute={route}
@@ -306,7 +397,12 @@ export default function App() {
       )}
 
       {route === 'quiz' && (
-        <QuizPage questions={INITIAL_QUIZ_QUESTIONS} onNavigate={setRoute} />
+        <QuizPage
+          questions={INITIAL_QUIZ_QUESTIONS}
+          savedResult={savedLesson4Quiz}
+          onSaveResult={handleSaveQuizResult}
+          onNavigate={setRoute}
+        />
       )}
 
       {route === 'metrics' && <MetricsPage onNavigate={setRoute} />}
@@ -318,14 +414,14 @@ export default function App() {
           videos={crudVideos}
           users={crudUsers}
           searchQuery={searchQuery}
-          onSaveCourse={(item) => setCrudCourses((prev) => upsert(prev, item))}
-          onDeleteCourse={(id) => setCrudCourses((prev) => prev.filter((x) => x.id !== id))}
-          onSaveModule={(item) => setCrudModules((prev) => upsert(prev, item))}
-          onDeleteModule={(id) => setCrudModules((prev) => prev.filter((x) => x.id !== id))}
-          onSaveVideo={(item) => setCrudVideos((prev) => upsert(prev, item))}
-          onDeleteVideo={(id) => setCrudVideos((prev) => prev.filter((x) => x.id !== id))}
-          onSaveUser={(item) => setCrudUsers((prev) => upsert(prev, item))}
-          onDeleteUser={(id) => setCrudUsers((prev) => prev.filter((x) => x.id !== id))}
+          onSaveCourse={handleSaveCrudCourse}
+          onDeleteCourse={handleDeleteCrudCourse}
+          onSaveModule={handleSaveCrudModule}
+          onDeleteModule={handleDeleteCrudModule}
+          onSaveVideo={handleSaveCrudVideo}
+          onDeleteVideo={handleDeleteCrudVideo}
+          onSaveUser={handleSaveCrudUser}
+          onDeleteUser={handleDeleteCrudUser}
         />
       )}
 

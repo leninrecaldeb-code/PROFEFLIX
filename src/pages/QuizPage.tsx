@@ -1,18 +1,36 @@
-import React, { useState } from 'react';
-import { AppRoute, QuizQuestion } from '../types';
+import React, { useEffect, useState } from 'react';
+import { AppRoute, QuizQuestion, QuizResultRecord } from '../types';
 import { Icon } from '../components/Icon';
 
 interface QuizPageProps {
   questions: QuizQuestion[];
+  savedResult?: QuizResultRecord;
+  onSaveResult: (result: Omit<QuizResultRecord, 'id' | 'profileId' | 'completedAt'>) => void;
   onNavigate: (route: AppRoute) => void;
 }
 
-export const QuizPage: React.FC<QuizPageProps> = ({ questions, onNavigate }) => {
-  // Start at question index 1 (Pregunta 2 de 3) or 0; let's start at index 1 with option B pre-selected?
-  // Even better: start at question 0 so user can answer all 3 questions from scratch, OR allow navigating freely!
+export const QuizPage: React.FC<QuizPageProps> = ({
+  questions,
+  savedResult,
+  onSaveResult,
+  onNavigate,
+}) => {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [selectedByQuestion, setSelectedByQuestion] = useState<Record<string, string>>({});
-  const [showSummary, setShowSummary] = useState(false);
+  const [selectedByQuestion, setSelectedByQuestion] = useState<Record<string, string>>(
+    () => savedResult?.answers || {}
+  );
+  const [showSummary, setShowSummary] = useState<boolean>(() => Boolean(savedResult));
+
+  useEffect(() => {
+    if (savedResult) {
+      setSelectedByQuestion(savedResult.answers || {});
+      setShowSummary(true);
+    } else {
+      setSelectedByQuestion({});
+      setCurrentIndex(0);
+      setShowSummary(false);
+    }
+  }, [savedResult?.id]);
 
   const currentQuestion = questions[currentIndex];
   const selectedLetter = selectedByQuestion[currentQuestion.id];
@@ -40,6 +58,21 @@ export const QuizPage: React.FC<QuizPageProps> = ({ questions, onNavigate }) => 
     if (currentIndex < questions.length - 1) {
       setCurrentIndex((i) => i + 1);
     } else {
+      const finalScorePct = Math.round((correctCount / questions.length) * 100);
+      const achievementLevel =
+        finalScorePct >= 80
+          ? 'Nivel Avanzado (80% – 100%)'
+          : finalScorePct >= 40
+            ? 'Nivel En Progreso (40% – 79%)'
+            : 'Nivel Inicial (0% – 39%)';
+      onSaveResult({
+        lessonId: 'ep-4',
+        scorePct: finalScorePct,
+        correctCount,
+        totalQuestions: questions.length,
+        answers: selectedByQuestion,
+        achievementLevel,
+      });
       setShowSummary(true);
     }
   };

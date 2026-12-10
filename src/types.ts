@@ -118,3 +118,15 @@ export interface CrudUser {
   progress: string;
   status: 'Activo' | 'Pendiente';
 }
+
+export interface QuizResultRecord {
+  id: string;
+  profileId: string;
+  lessonId: string;
+  scorePct: number;
+  correctCount: number;
+  totalQuestions: number;
+  answers: Record<string, string>;
+  achievementLevel: string;
+  completedAt: string;
+}
