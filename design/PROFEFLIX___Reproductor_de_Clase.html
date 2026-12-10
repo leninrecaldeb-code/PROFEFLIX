@@ -1,0 +1,535 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROFEFLIX — Reproductor de Clase</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d3ed525ac0643016===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#690003',
+        'on-primary-container': '#FFDAD5',
+        'secondary': '#222222',
+        'on-secondary': '#FFFFFF',
+        'surface-ground': '#0F0F0F',
+        'surface': '#111111',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#181818',
+        'surface-container-high': '#222222',
+        'surface-container-highest': '#313030',
+        'on-surface-variant': '#AAAAAA',
+        'outline': '#5F5E5E',
+        'outline-variant': '#313030',
+        'success': '#2ECC71',
+        'on-success': '#00210C',
+        'success-container': '#003919',
+        'on-success-container': '#6BFE9C',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '220ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .player-scrim-bottom {
+      background: linear-gradient(180deg, rgba(15, 15, 15, 0) 0%, rgba(15, 15, 15, 0.85) 60%, rgba(15, 15, 15, 0.96) 100%);
+    }
+    .player-scrim-top {
+      background: linear-gradient(180deg, rgba(15, 15, 15, 0.85) 0%, rgba(15, 15, 15, 0) 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface-ground text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-surface-ground">
+
+    <!-- Header Contextual del Reproductor -->
+    <header class="sticky top-0 z-40 h-16 bg-surface/95 border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <a href="../my-courses/MisCursosProgreso.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-2 rounded bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change shrink-0">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md">Mis Cursos</span>
+        </a>
+
+        <a href="../home/ProfeFlixHome.html" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1 shrink-0">
+          <span class="material-symbols-outlined text-headline-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+          <span data-design-text-token="headline-md" class="font-display text-headline-md text-primary tracking-tight">PROFEFLIX</span>
+        </a>
+
+        <div class="hidden lg:flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant min-w-0">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant shrink-0">Taller 4</span>
+          <span class="text-on-surface-variant" aria-hidden="true">/</span>
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface truncate">Lección 4: Microservicios y Docker para Aulas Virtuales</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
+        <!-- Indicador de punto guardado en header -->
+        <div class="hidden sm:inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded bg-surface-container border border-outline-variant">
+          <span class="material-symbols-outlined text-body-lg text-success" aria-hidden="true">bookmark_added</span>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Guardado en 14:20</span>
+        </div>
+
+        <div class="relative">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones, 3 alertas sin leer" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">3</span>
+          </span>
+        </div>
+
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpjIQFVocI_4mIVGFp7C0h6U2DMHN7Do8MQdL-3-VeYFa4NE1NYSKG2IBtLuLH98gYiLYHl8Sv8x99HpLcB-wuXuHWmDfbFwRYq43hTAKlAYHPWm7GuE61SZB-6g1FtevlqWA-QTK85j2D7aXhvdIFsr1nLB185j9Htor80CQhUpYtyoTJ1s58fUVTKOhzvSth14QHbjGeoaf1ceSPHwPKeiKs4eA7PbEy1xWgHuDoB7zlvotC4ABi" alt="Camila Rojas" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="11582d3c1684fbe5===../../images/avatar_student.jpg">
+      </div>
+    </header>
+
+    <!-- Área Principal: Reproductor Protagonista 16:9 + Panel Lateral Compacto -->
+    <main class="flex-1 w-full max-w-[1600px] mx-auto px-gutter-md lg:px-gutter-lg py-gutter-lg grid grid-cols-1 xl:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Columna Dominante: Reproductor de Video 16:9 + Controles de Lección -->
+      <section aria-label="Reproductor de clase" class="xl:col-span-8 flex flex-col gap-gutter-md min-w-0">
+
+        <!-- Contenedor del Reproductor 16:9 Protagonista -->
+        <div class="relative aspect-video w-full rounded bg-surface-ground border border-outline-variant overflow-hidden shadow-2xl">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrChlsAxj2vJBum63YASm4MOYjGgErGtw7_7-76kMXBQ-qNkykoYaNIE6X-JIMovUjJOoVe0bCRR6cN338XwrSMHC3sQpDct0Y1-31K1SYzPYqdQ9R2cVRHPV1ItL9vV5stDuNIhl1vezGiAbOlGD9xyrnlGcy5M1PbdX-XuKf4lFmG8mQu_dkSgm8LXoP7FYopNfjkxTvpygxubC_e72HQW6JzeB1UlzwP5Qc5cbU495foNlWEHJ5kLe3Qyj_HVu1i1BnNd" alt="Video de la Lección 4: Microservicios y Docker para Aulas Virtuales" class="w-full h-full object-cover" data-stitch-original-src="1c39df29501cc63b===../../images/course_docker_microservices.jpg">
+
+          <!-- Scrims superior e inferior para legibilidad de controles -->
+          <div class="absolute inset-x-0 top-0 h-24 player-scrim-top pointer-events-none" aria-hidden="true"></div>
+          <div class="absolute inset-x-0 bottom-0 h-36 player-scrim-bottom pointer-events-none" aria-hidden="true"></div>
+
+          <!-- Barra superior dentro del reproductor: Estado + Timestamp guardado -->
+          <div class="absolute top-2 sm:top-gutter-md inset-x-2 sm:inset-x-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="hidden sm:inline-flex items-center gap-gutter-sm px-gutter-md py-1.5 rounded bg-surface/90 border border-outline-variant">
+              <span class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">HD 1080p • Aula Inmersiva</span>
+            </div>
+
+            <div class="ml-auto inline-flex items-center gap-gutter-xs px-2 sm:px-gutter-md py-1 sm:py-1.5 rounded bg-surface/90 border border-outline-variant">
+              <span class="material-symbols-outlined text-body-md sm:text-body-lg text-success" aria-hidden="true">history</span>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">Guardado en 14:20</span>
+            </div>
+          </div>
+
+          <!-- Botón central prominente Play/Pause en Rojo #E50914 -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <button id="center-play-btn" type="button" aria-label="Reproducir o pausar clase" class="pointer-events-auto inline-flex items-center justify-center w-12 h-12 sm:w-20 sm:h-20 rounded-full bg-primary text-on-primary shadow-2xl hover:bg-primary-container hover:scale-105 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-on-surface transition-all duration-state-change">
+              <span id="center-play-icon" class="material-symbols-outlined text-headline-lg sm:text-display-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </div>
+
+          <!-- Barra inferior de controles del reproductor -->
+          <div class="absolute bottom-0 inset-x-0 px-2 sm:px-gutter-md pb-2 sm:pb-gutter-md pt-gutter-sm flex flex-col gap-gutter-xs sm:gap-gutter-sm">
+            <!-- Barra de progreso interactiva en Rojo #E50914 -->
+            <div class="relative w-full h-1.5 sm:h-2 rounded-full bg-surface-container-highest cursor-pointer flex items-center">
+              <div class="h-full w-2/3 rounded-full bg-primary relative">
+                <span class="absolute -right-1.5 sm:-right-2 top-1/2 -translate-y-1/2 w-3 h-3 sm:w-4 sm:h-4 rounded-full bg-primary border-2 border-on-primary shadow"></span>
+              </div>
+            </div>
+
+            <!-- Controles de reproducción -->
+            <div class="flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                <button id="bar-play-btn" type="button" aria-label="Reproducir o pausar" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change">
+                  <span id="bar-play-icon" class="material-symbols-outlined text-title-md sm:text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                </button>
+
+                <button type="button" aria-label="Retroceder 10 segundos" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high/90 text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">replay_10</span>
+                </button>
+
+                <button type="button" aria-label="Adelantar 10 segundos" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high/90 text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">forward_10</span>
+                </button>
+
+                <button type="button" aria-label="Silenciar audio" class="hidden sm:inline-flex items-center justify-center w-9 h-9 rounded bg-surface-container-high/90 text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">volume_up</span>
+                </button>
+
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums pl-1">
+                  14:20 / 22:05
+                </span>
+              </div>
+
+              <div class="flex items-center gap-gutter-xs sm:gap-gutter-sm">
+                <button type="button" class="hidden sm:inline-flex px-2.5 py-1 rounded bg-surface-container-high/90 text-on-surface font-mono text-mono-sm hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span data-design-text-token="mono-sm">1.25x</span>
+                </button>
+                <button type="button" aria-label="Subtítulos" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded bg-surface-container-high/90 text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">closed_caption</span>
+                </button>
+                <button type="button" aria-label="Pantalla completa" class="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded bg-surface-container-high/90 text-on-surface hover:bg-surface-container-highest transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-md sm:text-title-lg" aria-hidden="true">fullscreen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Información de la Lección, Barra de Progreso y Botón "Marcar lección como completada" -->
+        <div class="rounded bg-surface-container border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs max-w-2xl">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span data-design-text-token="label-md" class="px-2.5 py-0.5 rounded bg-primary-container text-on-primary-container font-label text-label-md uppercase tracking-wider">
+                  Módulo 4 • En curso
+                </span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  Guardado en 14:20
+                </span>
+              </div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface text-balance">
+                Lección 4: Microservicios y Docker para Aulas Virtuales
+              </h1>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant text-pretty">
+                Orquestación de contenedores para desplegar modelos de Procesamiento del Lenguaje Natural (PLN) y servicios de retroalimentación en tiempo real.
+              </p>
+            </div>
+
+            <!-- Botón destacado "Marcar lección como completada" -->
+            <button id="complete-lesson-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="w-full sm:w-auto inline-flex items-center justify-center gap-gutter-sm px-gutter-md sm:px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface shadow-lg transition-colors duration-state-change shrink-0">
+              <span id="complete-lesson-icon" class="material-symbols-outlined text-title-lg" aria-hidden="true">check_circle</span>
+              <span id="complete-lesson-text" data-design-text-token="label-lg">Marcar lección como completada</span>
+            </button>
+          </div>
+
+          <!-- Barra de progreso de la lección -->
+          <div class="pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Progreso de la lección</span>
+              <span id="lesson-progress-label" data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">65% completado • 14:20 de 22:05</span>
+            </div>
+            <div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden">
+              <div id="lesson-progress-bar" class="h-full w-2/3 rounded-full bg-primary transition-all duration-surface-enter"></div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- Panel Lateral Compacto: Episodios, Recursos y Chat rápido -->
+      <aside aria-label="Panel de lección" class="xl:col-span-4 rounded bg-surface-container border border-outline-variant flex flex-col overflow-hidden">
+
+        <!-- Pestañas del Panel Lateral -->
+        <div role="tablist" aria-label="Secciones del panel lateral" class="grid grid-cols-3 border-b border-outline-variant bg-surface-container-high">
+          <button type="button" role="tab" aria-selected="true" data-panel-tab="episodios" class="panel-tab py-3 px-gutter-sm border-b-2 border-primary text-on-surface font-label text-label-md flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">playlist_play</span>
+            <span data-design-text-token="label-md">Episodios</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="recursos" class="panel-tab py-3 px-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">folder_open</span>
+            <span data-design-text-token="label-md">Recursos</span>
+          </button>
+
+          <button type="button" role="tab" aria-selected="false" data-panel-tab="chat" class="panel-tab py-3 px-gutter-sm border-b-2 border-transparent text-on-surface-variant hover:text-on-surface font-label text-label-md flex items-center justify-center gap-1.5 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">forum</span>
+            <span data-design-text-token="label-md">Chat rápido</span>
+          </button>
+        </div>
+
+        <!-- Tab 1: Lista de Episodios -->
+        <div id="panel-episodios" role="tabpanel" class="p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between pb-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Taller 4 • 6 episodios</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">3/6 listos</span>
+          </div>
+
+          <a href="#ep-1" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">1. Fundamentos de PLN Educativo</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">16:40</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#ep-2" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">2. Sinopsis Automáticas con LLMs</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">19:15</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#ep-3" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-success shrink-0" aria-hidden="true">check_circle</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">3. Etiquetas Semánticas y RAG</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">24:00</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Episodio Activo -->
+          <div class="p-gutter-sm rounded bg-surface-container-high border border-primary flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-primary text-on-primary shrink-0">
+                <span class="material-symbols-outlined text-body-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">4. Microservicios y Docker</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-primary-container tabular-nums">En 14:20 • 22:05</span>
+              </div>
+            </div>
+          </div>
+
+          <a href="#ep-5" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">play_circle</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">5. Orquestación con Compose</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">18:30</span>
+              </div>
+            </div>
+          </a>
+
+          <a href="#ep-6" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant shrink-0" aria-hidden="true">play_circle</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">6. Telemetría y Despliegue Cloud</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">21:10</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- Tab 2: Recursos -->
+        <div id="panel-recursos" role="tabpanel" class="hidden p-gutter-md flex-col gap-gutter-sm">
+          <p data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant pb-gutter-xs">Materiales de la Lección 4</p>
+
+          <a href="#recurso-yml" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">code</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">docker-compose-aula.yml</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Configuración base • 4.2 KB</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">open_in_new</span>
+          </a>
+
+          <a href="#recurso-pdf" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">description</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">Guía de Microservicios PLN</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Documento PDF • 18 páginas</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">open_in_new</span>
+          </a>
+
+          <a href="#recurso-repo" class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant hover:border-primary/50 flex items-center justify-between gap-gutter-sm transition-colors duration-state-change">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="material-symbols-outlined text-title-lg text-success shrink-0" aria-hidden="true">terminal</span>
+              <div class="flex flex-col min-w-0">
+                <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface truncate">Repositorio Taller 4</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Rama main • Actualizado hoy</span>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">open_in_new</span>
+          </a>
+        </div>
+
+        <!-- Tab 3: Chat rápido -->
+        <div id="panel-chat" role="tabpanel" class="hidden p-gutter-md flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-success">Tutor IA PROFEFLIX</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14:18</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                ¿Necesitas ayuda con el puerto del contenedor de inferencia PLN en el minuto 14:20?
+              </p>
+            </div>
+
+            <div class="p-gutter-sm rounded bg-surface-container-high border border-outline-variant flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Mateo Silva</span>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">14:20</span>
+              </div>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">
+                Usar healthcheck en Docker Compose resolvió el arranque del modelo.
+              </p>
+            </div>
+          </div>
+
+          <form id="quick-chat-form" class="flex items-center gap-gutter-sm pt-gutter-sm border-t border-outline-variant">
+            <input id="quick-chat-input" type="text" aria-label="Escribir pregunta rápida" placeholder="Pregunta al tutor o cohorte..." class="flex-1 rounded bg-surface-container-high border border-outline-variant px-gutter-sm py-2 text-body-sm text-on-surface placeholder:text-on-surface-variant focus:border-primary focus:ring-0">
+            <button type="submit" aria-label="Enviar mensaje" class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary hover:bg-primary-container transition-colors duration-state-change shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">send</span>
+            </button>
+          </form>
+        </div>
+
+      </aside>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      var centerPlayBtn = document.getElementById('center-play-btn');
+      var centerPlayIcon = document.getElementById('center-play-icon');
+      var barPlayBtn = document.getElementById('bar-play-btn');
+      var barPlayIcon = document.getElementById('bar-play-icon');
+      var isPlaying = false;
+
+      function togglePlay() {
+        isPlaying = !isPlaying;
+        var iconName = isPlaying ? 'pause' : 'play_arrow';
+        if (centerPlayIcon) centerPlayIcon.textContent = iconName;
+        if (barPlayIcon) barPlayIcon.textContent = iconName;
+      }
+
+      if (centerPlayBtn) centerPlayBtn.addEventListener('click', togglePlay);
+      if (barPlayBtn) barPlayBtn.addEventListener('click', togglePlay);
+
+      var completeBtn = document.getElementById('complete-lesson-btn');
+      var completeText = document.getElementById('complete-lesson-text');
+      var progressBar = document.getElementById('lesson-progress-bar');
+      var progressLabel = document.getElementById('lesson-progress-label');
+      var isCompleted = false;
+
+      if (completeBtn) {
+        completeBtn.addEventListener('click', function () {
+          isCompleted = !isCompleted;
+          if (isCompleted) {
+            completeBtn.classList.remove('bg-primary', 'text-on-primary', 'hover:bg-primary-container');
+            completeBtn.classList.add('bg-success', 'text-on-success');
+            if (completeText) completeText.textContent = 'Lección completada';
+            if (progressBar) {
+              progressBar.classList.remove('w-2/3', 'bg-primary');
+              progressBar.classList.add('w-full', 'bg-success');
+            }
+            if (progressLabel) progressLabel.textContent = '100% completado • 22:05 de 22:05';
+          } else {
+            completeBtn.classList.add('bg-primary', 'text-on-primary', 'hover:bg-primary-container');
+            completeBtn.classList.remove('bg-success', 'text-on-success');
+            if (completeText) completeText.textContent = 'Marcar lección como completada';
+            if (progressBar) {
+              progressBar.classList.add('w-2/3', 'bg-primary');
+              progressBar.classList.remove('w-full', 'bg-success');
+            }
+            if (progressLabel) progressLabel.textContent = '65% completado • 14:20 de 22:05';
+          }
+        });
+      }
+
+      var panelTabs = document.querySelectorAll('.panel-tab');
+      var panels = {
+        episodios: document.getElementById('panel-episodios'),
+        recursos: document.getElementById('panel-recursos'),
+        chat: document.getElementById('panel-chat')
+      };
+
+      panelTabs.forEach(function (tab) {
+        tab.addEventListener('click', function () {
+          var target = tab.getAttribute('data-panel-tab');
+          panelTabs.forEach(function (t) {
+            t.setAttribute('aria-selected', 'false');
+            t.classList.remove('border-primary', 'text-on-surface');
+            t.classList.add('border-transparent', 'text-on-surface-variant');
+          });
+          tab.setAttribute('aria-selected', 'true');
+          tab.classList.add('border-primary', 'text-on-surface');
+          tab.classList.remove('border-transparent', 'text-on-surface-variant');
+
+          Object.keys(panels).forEach(function (key) {
+            var p = panels[key];
+            if (!p) return;
+            if (key === target) {
+              p.classList.remove('hidden');
+              p.classList.add('flex');
+            } else {
+              p.classList.add('hidden');
+              p.classList.remove('flex');
+            }
+          });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

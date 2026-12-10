@@ -1,0 +1,681 @@
+<!DOCTYPE html><html lang="es"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PROFEFLIX — Aula Virtual Inmersiva de Maestría en IA</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="d3ed525ac0643016===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#E50914',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#690003',
+        'on-primary-container': '#FFDAD5',
+        'secondary': '#222222',
+        'on-secondary': '#FFFFFF',
+        'surface-ground': '#0F0F0F',
+        'surface': '#111111',
+        'on-surface': '#FFFFFF',
+        'surface-container': '#181818',
+        'surface-container-high': '#222222',
+        'surface-container-highest': '#313030',
+        'on-surface-variant': '#AAAAAA',
+        'outline': '#5F5E5E',
+        'outline-variant': '#313030',
+        'success': '#2ECC71',
+        'on-success': '#00210C',
+        'success-container': '#003919',
+        'on-success-container': '#6BFE9C',
+        'error': '#DE3730',
+        'on-error': '#070707',
+        'scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'card-hover': '220ms',
+        'surface-enter': '250ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'card-hover': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    .card-glow:hover {
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.75), 0 0 18px rgba(229, 9, 20, 0.28);
+    }
+    .hero-scrim-left {
+      background: linear-gradient(90deg, rgba(15, 15, 15, 0.96) 0%, rgba(15, 15, 15, 0.84) 48%, rgba(15, 15, 15, 0.25) 100%);
+    }
+    .hero-scrim-bottom {
+      background: linear-gradient(180deg, rgba(15, 15, 15, 0) 55%, rgba(15, 15, 15, 1) 100%);
+    }
+  </style>
+</head>
+<body class="bg-surface-ground text-on-surface font-body antialiased selection:bg-primary selection:text-on-primary">
+
+  <div class="min-h-screen flex flex-col bg-surface-ground">
+
+    <!-- Header Superior Fijo -->
+    <header class="sticky top-0 z-40 h-16 bg-surface/95 border-b border-outline-variant px-gutter-md lg:px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <!-- Izquierda: Botón Menú + Logo PROFEFLIX -->
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button id="sidebar-toggle" type="button" aria-label="Alternar barra lateral" aria-expanded="true" class="inline-flex items-center justify-center w-10 h-10 rounded bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+        </button>
+
+        <a href="#inicio" class="flex items-center gap-gutter-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded px-1">
+          <span class="material-symbols-outlined text-headline-lg text-primary" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_circle</span>
+          <span data-design-text-token="headline-md" class="font-display text-headline-md text-primary tracking-tight">PROFEFLIX</span>
+        </a>
+      </div>
+
+      <!-- Centro: Barra de búsqueda semántica global -->
+      <div class="hidden md:flex flex-1 max-w-xl">
+        <!-- COMPONENT: searchbar-standard -->
+        <form data-component-id="searchbar-standard" data-component-type="searchbar" data-component-variant="standard" role="search" class="relative flex items-center w-full rounded bg-surface-container border border-outline-variant focus-within:border-primary transition-colors duration-state-change">
+          <input id="search-input-global" type="search" aria-label="Búsqueda semántica global" placeholder="¿Qué quieres aprender hoy? (Ej. Procesamiento del Lenguaje Natural, PLN, LLMs)" class="w-full bg-transparent border-0 py-2 pl-gutter-md pr-10 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+          <button type="submit" aria-label="Buscar" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 rounded text-on-surface-variant hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+          </button>
+        </form>
+      </div>
+
+      <!-- Derecha: Panel de Métricas, Notificaciones y Perfil -->
+      <div class="flex items-center gap-gutter-sm lg:gap-gutter-md shrink-0">
+        <!-- Botón Panel de Métricas -->
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="hidden sm:inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-2 rounded bg-surface-container-high border border-outline-variant text-on-surface font-label text-label-md hover:border-primary/60 hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">analytics</span>
+          <span data-design-text-token="label-md">Panel de Métricas</span>
+        </button>
+
+        <!-- Notificaciones con Badge Rojo -->
+        <div class="relative">
+          <!-- COMPONENT: button-icon -->
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Notificaciones, 3 alertas sin leer" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-container hover:bg-surface-container-high text-on-surface border border-outline-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+          </button>
+          <!-- COMPONENT: badge-numeric -->
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-primary text-on-primary font-mono text-mono-sm tabular-nums">
+            <span data-design-text-token="mono-sm">3</span>
+          </span>
+        </div>
+
+        <!-- Avatar de Estudiante con Menú Desplegable -->
+        <div class="relative">
+          <button id="profile-menu-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Menú de perfil de estudiante" class="inline-flex items-center gap-gutter-sm p-1 pr-2 rounded-full bg-surface-container border border-outline-variant hover:border-primary/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-colors duration-state-change">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBpjIQFVocI_4mIVGFp7C0h6U2DMHN7Do8MQdL-3-VeYFa4NE1NYSKG2IBtLuLH98gYiLYHl8Sv8x99HpLcB-wuXuHWmDfbFwRYq43hTAKlAYHPWm7GuE61SZB-6g1FtevlqWA-QTK85j2D7aXhvdIFsr1nLB185j9Htor80CQhUpYtyoTJ1s58fUVTKOhzvSth14QHbjGeoaf1ceSPHwPKeiKs4eA7PbEy1xWgHuDoB7zlvotC4ABi" alt="Camila Rojas" class="w-8 h-8 rounded-full object-cover" data-stitch-original-src="11582d3c1684fbe5===../../images/avatar_student.jpg">
+            <span class="material-symbols-outlined text-body-lg text-on-surface-variant hidden sm:inline-block" aria-hidden="true">expand_more</span>
+          </button>
+
+          <!-- Menú desplegable -->
+          <div id="profile-dropdown" hidden role="menu" aria-label="Opciones de cuenta" class="absolute right-0 mt-2 w-64 rounded bg-surface-container border border-outline-variant shadow-2xl p-gutter-sm z-50">
+            <div class="px-gutter-sm py-2 border-b border-outline-variant mb-1">
+              <p data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Camila Rojas</p>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Maestría en IA • Cohorte 2026</p>
+            </div>
+            <a href="#perfil" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-body-md text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">person</span>
+              <span data-design-text-token="body-md">Mi Perfil Académico</span>
+            </a>
+            <a href="#preferencias" role="menuitem" class="flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-body-md text-on-surface hover:bg-surface-container-high transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md text-on-surface-variant" aria-hidden="true">tune</span>
+              <span data-design-text-token="body-md">Preferencias de IA</span>
+            </a>
+            <button type="button" role="menuitem" class="w-full flex items-center gap-gutter-sm px-gutter-sm py-2 rounded text-body-md text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">logout</span>
+              <span data-design-text-token="body-md">Cerrar sesión</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Contenedor Principal: Sidebar + Contenido -->
+    <div class="flex flex-1 min-h-screen">
+
+      <!-- Sidebar Lateral Izquierdo (Colapsable / Fijo en Desktop) -->
+      <aside id="app-sidebar" aria-label="Navegación principal" class="hidden lg:flex flex-col justify-between w-64 shrink-0 bg-surface border-r border-outline-variant p-gutter-md transition-all duration-surface-enter ease-surface-enter">
+        <nav class="flex flex-col gap-gutter-xs">
+          <a href="#inicio" aria-current="page" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded bg-surface-container-high text-on-surface border border-primary/30 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Inicio</span>
+          </a>
+
+          <a href="#mis-cursos" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">school</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Mis Cursos</span>
+          </a>
+
+          <a href="#calendario" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Calendario de Clases</span>
+          </a>
+
+          <a href="#evaluaciones" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">psychology</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Evaluaciones IA</span>
+          </a>
+
+          <a href="#en-vivo" class="flex items-center justify-between gap-gutter-sm px-gutter-md py-3 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="flex items-center gap-gutter-md">
+              <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">sensors</span>
+              <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">En Vivo</span>
+            </span>
+            <span class="sidebar-label inline-block w-2 h-2 rounded-full bg-primary animate-pulse shrink-0" aria-label="Clase activa"></span>
+          </a>
+
+          <a href="#certificados" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">workspace_premium</span>
+            <span data-design-text-token="label-lg" class="sidebar-label font-label text-label-lg">Certificados</span>
+          </a>
+
+          <div class="my-gutter-sm border-t border-outline-variant"></div>
+
+          <a href="#panel-admin" class="flex items-center gap-gutter-md px-gutter-md py-3 rounded text-on-surface-variant hover:bg-surface-container hover:text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg text-primary shrink-0" aria-hidden="true">admin_panel_settings</span>
+            <span class="sidebar-label flex flex-col">
+              <span data-design-text-token="label-lg" class="font-label text-label-lg">Panel Admin</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">CRUD / Métricas</span>
+            </span>
+          </a>
+        </nav>
+
+        <!-- Estado de Cohorte en Sidebar -->
+        <div class="sidebar-label rounded bg-surface-container border border-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Avance del Semestre</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-success tabular-nums">78%</span>
+          </div>
+          <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+            <div class="h-full w-3/4 rounded-full bg-success"></div>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">14 de 18 créditos completados</p>
+        </div>
+      </aside>
+
+      <!-- Área Principal de Contenido -->
+      <main class="flex-1 min-w-0 flex flex-col gap-section pb-gutter-xl">
+
+        <!-- Búsqueda móvil -->
+        <div class="md:hidden px-gutter-md pt-gutter-md">
+          <form role="search" class="relative flex items-center w-full rounded bg-surface-container border border-outline-variant focus-within:border-primary">
+            <input type="search" aria-label="Búsqueda semántica global" placeholder="¿Qué quieres aprender hoy? (PLN, LLMs)" class="w-full bg-transparent border-0 py-2 pl-gutter-md pr-10 text-body-md text-on-surface placeholder:text-on-surface-variant focus:ring-0">
+            <button type="submit" aria-label="Buscar" class="absolute right-2 inline-flex items-center justify-center w-8 h-8 text-on-surface-variant">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">search</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- 2. Sección Hero (Banner Principal Dinámico 16:9) -->
+        <section aria-label="Clase destacada en vivo" class="relative w-full overflow-hidden bg-surface-ground">
+          <div class="relative w-full min-h-[500px] lg:aspect-video lg:max-h-[580px] flex items-end lg:items-center">
+            <!-- Imagen Panorámica 16:9 -->
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDxbQVX6vAQUYOenb3H9P9ebPVJPMhN5ot8spLNx1ewO2xTwKMfMpBLS684xe2p3sxos1fLRsqrZvmLXCDh6ZikvPvGX4aKw8RLau7CqmiHFNoq0DtHssyQhWofYxJdbH8xbtjHUgmWivPzouXbOJjmuOChSK3WsryUdKTBe4yQBxCNL0hVnR4cJr9IAYJaIM5TEa0g5QKms-8s5dvvWSE6IsBZ6OufzXyzzWZMJd-LsaTWsYxhuW5ukw" alt="Visualización inmersiva de Procesamiento del Lenguaje Natural y aulas virtuales inteligentes" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="ae94d7bdaf049f97===../../images/hero_pln_banner.jpg">
+            <!-- Gradientes oscuros cinematográficos para contraste garantizado -->
+            <div class="absolute inset-0 hero-scrim-left" aria-hidden="true"></div>
+            <div class="absolute inset-0 hero-scrim-bottom" aria-hidden="true"></div>
+
+            <!-- Contenido Hero -->
+            <div class="relative z-10 w-full max-w-4xl px-gutter-md sm:px-gutter-xl py-gutter-xl flex flex-col gap-gutter-md">
+              <!-- Contexto del Taller + Badges -->
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <!-- COMPONENT: badge-status (TENDENCIA) -->
+                <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-primary text-on-primary font-label text-label-md uppercase tracking-wider">
+                  <span data-design-text-token="label-md">TENDENCIA</span>
+                </span>
+
+                <!-- Badge EN VIVO con punto parpadeante -->
+                <span role="status" class="inline-flex items-center gap-2 px-2.5 py-1 rounded bg-surface-container-high/90 border border-primary/50 text-on-surface font-label text-label-md uppercase tracking-wider">
+                  <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-primary animate-pulse" aria-hidden="true"></span>
+                  <span data-design-text-token="label-md">EN VIVO</span>
+                </span>
+
+                <span class="inline-flex items-center px-2.5 py-1 rounded bg-surface-container-high/90 border border-outline-variant text-on-surface-variant font-label text-label-md uppercase tracking-wider">
+                  <span data-design-text-token="label-md">MAESTRÍA EN IA</span>
+                </span>
+              </div>
+
+              <p data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-variant">
+                Taller 4: Desarrollo de Aula Virtual Inmersiva — Proyecto PROFEFLIX
+              </p>
+
+              <!-- Título Hero -->
+              <h1 data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg" class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance">
+                Procesamiento del Lenguaje Natural (PLN) en la Educación: De la Teoría a la Automatización de Aulas Virtuales
+              </h1>
+
+              <!-- Descripción corta asistida por PLN -->
+              <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
+                Aprende a automatizar la generación de sinopsis, etiquetas semánticas y retroalimentación adaptativa mediante modelos de lenguaje (LLMs) y neurociencia del aprendizaje inmersivo.
+              </p>
+
+              <!-- Botones CTA Principales -->
+              <div class="flex flex-wrap items-center gap-gutter-md pt-gutter-xs">
+                <!-- COMPONENT: button-with-icon -->
+                <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-primary text-on-primary font-label text-label-lg hover:bg-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface shadow-xl transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+                  <span data-design-text-token="label-lg">Continuar viendo / Unirse a la clase en vivo</span>
+                </button>
+
+                <!-- COMPONENT: button-secondary -->
+                <button id="open-temario-btn" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high/80 border border-outline-variant text-on-surface font-label text-label-lg hover:bg-surface-container-highest focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-on-surface transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-title-lg" aria-hidden="true">info</span>
+                  <span data-design-text-token="label-lg">Más información / Ver Temario</span>
+                </button>
+              </div>
+
+              <!-- Indicador de estado y barra de progreso roja -->
+              <div class="max-w-lg pt-gutter-sm flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-md">
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface">
+                    Continuar Lección 4: Microservicios y Docker
+                  </span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface tabular-nums">
+                    65% completado
+                  </span>
+                </div>
+                <div class="w-full h-1.5 rounded-full bg-surface-container-highest overflow-hidden">
+                  <div class="h-full w-2/3 rounded-full bg-primary"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 3. Filas de Cursos estilo Streaming -->
+        <div class="px-gutter-md sm:px-gutter-xl flex flex-col gap-section">
+
+          <!-- Filtros por Asignatura -->
+          <div aria-label="Filtros por asignatura" class="flex flex-wrap items-center gap-gutter-sm">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant pr-1">Asignatura:</span>
+            <button type="button" class="px-gutter-md py-1.5 rounded-full bg-primary text-on-primary font-label text-label-md">Todas</button>
+            <button type="button" class="px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">PLN &amp; LLMs</button>
+            <button type="button" class="px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Microservicios</button>
+            <button type="button" class="px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Neurociencia</button>
+            <button type="button" class="px-gutter-md py-1.5 rounded-full bg-surface-container border border-outline-variant text-on-surface-variant hover:text-on-surface font-label text-label-md">Ética IA</button>
+          </div>
+
+          <!-- Fila 1: Continuar viendo -->
+          <section aria-labelledby="row-continue-title" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 id="row-continue-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                Continuar viendo
+              </h2>
+              <a href="#mis-cursos" class="inline-flex items-center gap-1 text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Ver todos</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+              <!-- Tarjeta 1 -->
+              <a href="#leccion-docker" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrChlsAxj2vJBum63YASm4MOYjGgErGtw7_7-76kMXBQ-qNkykoYaNIE6X-JIMovUjJOoVe0bCRR6cN338XwrSMHC3sQpDct0Y1-31K1SYzPYqdQ9R2cVRHPV1ItL9vV5stDuNIhl1vezGiAbOlGD9xyrnlGcy5M1PbdX-XuKf4lFmG8mQu_dkSgm8LXoP7FYopNfjkxTvpygxubC_e72HQW6JzeB1UlzwP5Qc5cbU495foNlWEHJ5kLe3Qyj_HVu1i1BnNd" alt="Microservicios y Docker" class="w-full h-full object-cover" data-stitch-original-src="1c39df29501cc63b===../../images/course_docker_microservices.jpg">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-surface/90 text-on-surface font-mono text-mono-sm tabular-nums">65%</div>
+                  <div class="absolute bottom-0 inset-x-0 h-1 bg-surface-container-highest">
+                    <div class="h-full w-2/3 bg-primary"></div>
+                  </div>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                      Microservicios y Docker para Aulas
+                    </h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                      Lección 4 • 18 min restantes
+                    </p>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Contenedores escalables para servicios de inferencia PLN en tiempo real.
+                  </p>
+                </div>
+              </a>
+
+              <!-- Tarjeta 2 -->
+              <a href="#leccion-llm" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAneaD7ZXHpUs5RK00HVWzHdj3ohpLLG5xASkY_EwobhI10kWQwPKwq3Eks7jgChgCgcHTuKUANWtLxfU5_V4kgNVQj92Wqr0Rkap-Cyy3JsxjW2RMAWd8WbQd4-NRhkwdWSENRhBIiTpdJuGsrdm9QZDzxnzW3c37q7aKF6AqVvVj4hzjG1vgLQSiHSnRUNc2ctnoTzJBBD1QxrTy2eqgLkiuwACHC_7s8y5Wp5B4FAM7uYh-J-cUdCsvMyha3cPsw" alt="Arquitectura de Transformers y LLMs" class="w-full h-full object-cover" data-stitch-original-src="fec02cf1ccdb5fa7===../../images/course_llm_transformers.jpg">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-surface/90 text-on-surface font-mono text-mono-sm tabular-nums">82%</div>
+                  <div class="absolute bottom-0 inset-x-0 h-1 bg-surface-container-highest">
+                    <div class="h-full w-4/5 bg-primary"></div>
+                  </div>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                      Arquitectura de Transformers y LLMs
+                    </h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                      Lección 7 • 11 min restantes
+                    </p>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Ajuste fino con LoRA para tutores académicos especializados.
+                  </p>
+                </div>
+              </a>
+
+              <!-- Tarjeta 3 -->
+              <a href="#leccion-neuro" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV8SIkHq_PfLZaFzB-OBdovPQBAOB5hFTgP_7B1sCj3m7Ox2G3tDY7DGE7W8ea8hgibhAt-eFQxxqyLrN49SQM-SkY1j1WBcLTyLoFS-uO-bQ4_kt7vLFtytcydBBslF2p93osW9WORPoXdQNA78bUNS27q_uiqScsiWfbl-ZKSSQJTnzWFMfvDeerWzYBLGE4a6dFRrSSlfcSJVweY-Xv5YIEMFdFdkKht5_Bk85JCkbvPe_n9EWBNasHwKKNlw" alt="Neurociencia del Aprendizaje Inmersivo" class="w-full h-full object-cover" data-stitch-original-src="416093057f5641dd===../../images/course_neuroscience_ai.jpg">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-surface/90 text-on-surface font-mono text-mono-sm tabular-nums">35%</div>
+                  <div class="absolute bottom-0 inset-x-0 h-1 bg-surface-container-highest">
+                    <div class="h-full w-1/3 bg-primary"></div>
+                  </div>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                      Neurociencia del Aprendizaje Inmersivo
+                    </h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                      Lección 2 • 34 min restantes
+                    </p>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Carga cognitiva, memoria de trabajo y estímulos audiovisuales adaptativos.
+                  </p>
+                </div>
+              </a>
+
+              <!-- Tarjeta 4 -->
+              <a href="#leccion-evaluacion" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeiBOIsq6c-hXX86Ukh2W2AfsauQZlV3X21JV9dcyIDgOCyhX_A-xVL5GNCdUqPWh5QXEiRK7eGZc5yp_sMMDG5iNtfdnhmCTRxH8SYErhSSDCYrJPZp8WxeBdpJEeMWuEm1Vke-IUdq_pSh5T-a3cteoOIxuU20DkOXwC2O671h8tnGq3pIcJxAFlEF1c_Nsi_YfZdOBfeKnf-wLp8nHk5Ez_JL9v4xqTkUiXylTQxt_60ZH0lDwzMfUfuZY" alt="Evaluación Adaptativa con PLN" class="w-full h-full object-cover" data-stitch-original-src="7e39f901de2ed69f===../../images/course_adaptive_eval.jpg">
+                  <div class="absolute top-2 right-2 px-2 py-0.5 rounded bg-success-container text-on-success-container border border-success/40 font-mono text-mono-sm tabular-nums">90%</div>
+                  <div class="absolute bottom-0 inset-x-0 h-1 bg-surface-container-highest">
+                    <div class="h-full w-11/12 bg-success"></div>
+                  </div>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+                  <header class="flex flex-col gap-gutter-xs">
+                    <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                      Evaluación Adaptativa con PLN
+                    </h3>
+                    <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">
+                      Lección 5 • 5 min restantes
+                    </p>
+                  </header>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Rúbricas semánticas automatizadas y detección temprana de brechas.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+          <!-- Fila 2: Recomendados por IA para tu Maestría -->
+          <section aria-labelledby="row-recommended-title" class="flex flex-col gap-gutter-md">
+            <div class="flex items-center justify-between gap-gutter-md">
+              <h2 id="row-recommended-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+                Recomendados por IA para tu Maestría
+              </h2>
+              <a href="#evaluaciones" class="inline-flex items-center gap-1 text-label-md text-on-surface-variant hover:text-primary transition-colors duration-state-change">
+                <span data-design-text-token="label-md">Explorar catálogo</span>
+                <span class="material-symbols-outlined text-body-lg" aria-hidden="true">chevron_right</span>
+              </a>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+              <!-- Recomendado 1 -->
+              <a href="#curso-etica" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrA3eQxZ02QIXg33JkcdzmwGv3IDBhzPbHOXjzFBJMig0dIzWvhRI563M0osH6XocMaFj-4lPd1tCXwl3ciWG3rCNkIAqVUaBCwXLUz4B0vgT7fUMl2eXcDeKlD_xvZW4JSoozJ4w6kYSB3hM_WxzwAKw38d7wReOjZ_KjYWjXl0M9YkomFwfLssNTeKn4Dy0VX1_GRyrfhT6hcUm8dJ-a4dsLJRDNSUdmTAsi60tfIoGP4Rm5XfuImAp1E" alt="Ética y Gobernanza de IA" class="w-full h-full object-cover" data-stitch-original-src="86889e007d431b0e===../../images/course_ethics_ai.jpg">
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container border border-success/40 font-label text-label-md tabular-nums">
+                      <span data-design-text-token="label-md">98% afinidad</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">6 módulos</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Ética y Gobernanza de IA en el Aula
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Mitigación de sesgos algorítmicos y privacidad de datos estudiantiles.
+                  </p>
+                </div>
+              </a>
+
+              <!-- Recomendado 2 -->
+              <a href="#curso-sinopsis" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAneaD7ZXHpUs5RK00HVWzHdj3ohpLLG5xASkY_EwobhI10kWQwPKwq3Eks7jgChgCgcHTuKUANWtLxfU5_V4kgNVQj92Wqr0Rkap-Cyy3JsxjW2RMAWd8WbQd4-NRhkwdWSENRhBIiTpdJuGsrdm9QZDzxnzW3c37q7aKF6AqVvVj4hzjG1vgLQSiHSnRUNc2ctnoTzJBBD1QxrTy2eqgLkiuwACHC_7s8y5Wp5B4FAM7uYh-J-cUdCsvMyha3cPsw" alt="Generación Automática de Sinopsis" class="w-full h-full object-cover" data-stitch-original-src="fec02cf1ccdb5fa7===../../images/course_llm_transformers.jpg">
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container border border-success/40 font-label text-label-md tabular-nums">
+                      <span data-design-text-token="label-md">95% afinidad</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">8 módulos</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Generación de Sinopsis y Etiquetas RAG
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Indexación semántica de videoclases con bases vectoriales.
+                  </p>
+                </div>
+              </a>
+
+              <!-- Recomendado 3 -->
+              <a href="#curso-analitica" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDeiBOIsq6c-hXX86Ukh2W2AfsauQZlV3X21JV9dcyIDgOCyhX_A-xVL5GNCdUqPWh5QXEiRK7eGZc5yp_sMMDG5iNtfdnhmCTRxH8SYErhSSDCYrJPZp8WxeBdpJEeMWuEm1Vke-IUdq_pSh5T-a3cteoOIxuU20DkOXwC2O671h8tnGq3pIcJxAFlEF1c_Nsi_YfZdOBfeKnf-wLp8nHk5Ez_JL9v4xqTkUiXylTQxt_60ZH0lDwzMfUfuZY" alt="Analítica Predictiva Educativa" class="w-full h-full object-cover" data-stitch-original-src="7e39f901de2ed69f===../../images/course_adaptive_eval.jpg">
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container border border-success/40 font-label text-label-md tabular-nums">
+                      <span data-design-text-token="label-md">92% afinidad</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">5 módulos</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Analítica Predictiva de Deserción
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Modelos de series temporales sobre telemetría de aprendizaje.
+                  </p>
+                </div>
+              </a>
+
+              <!-- Recomendado 4 -->
+              <a href="#curso-tutores" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="group h-full rounded bg-surface-container border border-outline-variant overflow-hidden flex flex-col hover:scale-[1.03] hover:border-primary/60 card-glow focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary transition-all duration-card-hover ease-card-hover">
+                <div class="relative aspect-video w-full bg-surface-container-high overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAV8SIkHq_PfLZaFzB-OBdovPQBAOB5hFTgP_7B1sCj3m7Ox2G3tDY7DGE7W8ea8hgibhAt-eFQxxqyLrN49SQM-SkY1j1WBcLTyLoFS-uO-bQ4_kt7vLFtytcydBBslF2p93osW9WORPoXdQNA78bUNS27q_uiqScsiWfbl-ZKSSQJTnzWFMfvDeerWzYBLGE4a6dFRrSSlfcSJVweY-Xv5YIEMFdFdkKht5_Bk85JCkbvPe_n9EWBNasHwKKNlw" alt="Tutores Conversacionales Socráticos" class="w-full h-full object-cover" data-stitch-original-src="416093057f5641dd===../../images/course_neuroscience_ai.jpg">
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm flex-1">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-success-container text-on-success-container border border-success/40 font-label text-label-md">
+                      <span class="material-symbols-outlined text-body-md" aria-hidden="true">check_circle</span>
+                      <span data-design-text-token="label-md">Completado</span>
+                    </span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant tabular-nums">7 módulos</span>
+                  </div>
+                  <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface group-hover:text-primary transition-colors duration-state-change">
+                    Tutores Conversacionales Socráticos
+                  </h3>
+                  <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">
+                    Diseño de prompts pedagógicos que guían el razonamiento crítico.
+                  </p>
+                </div>
+              </a>
+            </div>
+          </section>
+
+        </div>
+      </main>
+    </div>
+
+    <!-- Modal de Temario (Oculto por defecto, activado desde el Hero) -->
+    <div id="temario-modal" role="dialog" aria-modal="true" aria-labelledby="temario-modal-title" class="hidden fixed inset-0 z-50 items-center justify-center bg-scrim/80 p-gutter-md">
+      <div class="w-full max-w-2xl rounded bg-surface-container border border-outline-variant shadow-2xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary uppercase tracking-wider">Temario del Taller 4</span>
+            <h2 id="temario-modal-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">
+              Procesamiento del Lenguaje Natural (PLN) en la Educación
+            </h2>
+          </div>
+          <button id="close-temario-btn" type="button" aria-label="Cerrar temario" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-surface-container-high hover:bg-surface-container-highest text-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-high">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">1. Fundamentos de PLN y Tokenización Semántica</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-success">Completado</span>
+          </div>
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-high">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">2. Generación de Sinopsis y Etiquetas con LLMs</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-success">Completado</span>
+          </div>
+          <div class="flex items-center justify-between p-gutter-sm rounded bg-surface-container-high border border-primary/50">
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">4. Microservicios y Docker para Aulas Virtuales</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-primary tabular-nums">65% en curso</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      var sidebarToggle = document.getElementById('sidebar-toggle');
+      var sidebar = document.getElementById('app-sidebar');
+      var profileBtn = document.getElementById('profile-menu-btn');
+      var profileDropdown = document.getElementById('profile-dropdown');
+      var openTemarioBtn = document.getElementById('open-temario-btn');
+      var closeTemarioBtn = document.getElementById('close-temario-btn');
+      var temarioModal = document.getElementById('temario-modal');
+
+      if (sidebarToggle && sidebar) {
+        sidebarToggle.addEventListener('click', function () {
+          var isDesktop = window.innerWidth >= 1024;
+          if (isDesktop) {
+            var isCollapsed = sidebar.classList.contains('w-20');
+            sidebar.classList.toggle('w-20', !isCollapsed);
+            sidebar.classList.toggle('w-64', isCollapsed);
+            var labels = sidebar.querySelectorAll('.sidebar-label');
+            labels.forEach(function (el) {
+              el.classList.toggle('hidden', !isCollapsed);
+            });
+            sidebarToggle.setAttribute('aria-expanded', String(isCollapsed));
+          } else {
+            var isHidden = sidebar.classList.contains('hidden');
+            sidebar.classList.toggle('hidden', !isHidden);
+            sidebar.classList.toggle('flex', isHidden);
+            sidebar.classList.toggle('fixed', isHidden);
+            sidebar.classList.toggle('inset-y-16', isHidden);
+            sidebar.classList.toggle('left-0', isHidden);
+            sidebar.classList.toggle('z-40', isHidden);
+            sidebarToggle.setAttribute('aria-expanded', String(isHidden));
+          }
+        });
+      }
+
+      if (profileBtn && profileDropdown) {
+        profileBtn.addEventListener('click', function () {
+          var isHidden = profileDropdown.hasAttribute('hidden');
+          if (isHidden) {
+            profileDropdown.removeAttribute('hidden');
+            profileBtn.setAttribute('aria-expanded', 'true');
+          } else {
+            profileDropdown.setAttribute('hidden', '');
+            profileBtn.setAttribute('aria-expanded', 'false');
+          }
+        });
+      }
+
+      if (openTemarioBtn && temarioModal && closeTemarioBtn) {
+        openTemarioBtn.addEventListener('click', function () {
+          temarioModal.classList.remove('hidden');
+          temarioModal.classList.add('flex');
+        });
+        closeTemarioBtn.addEventListener('click', function () {
+          temarioModal.classList.add('hidden');
+          temarioModal.classList.remove('flex');
+        });
+        temarioModal.addEventListener('click', function (e) {
+          if (e.target === temarioModal) {
+            temarioModal.classList.add('hidden');
+            temarioModal.classList.remove('flex');
+          }
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>

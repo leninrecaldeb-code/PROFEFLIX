@@ -1,0 +1,6 @@
+{
+  "name": "PROFEFLIX",
+  "description": "Aula Virtual Inmersiva de Maestría en IA para la Educación",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
